@@ -1,0 +1,204 @@
+version: 1
+
+project:
+  name: podcast-builder
+  description: AI-powered podcast generation platform
+  default_labels: ["podcast-builder"]
+
+defaults:
+  assignees: []
+  priority: P2
+  status: Backlog
+  estimate: 3
+
+epics:
+  - id: EPIC-1
+    title: Core Platform Setup
+    description: Foundation setup for backend, infra, and repo structure
+    priority: P1
+
+    issues:
+      - id: TASK-1
+        title: Initialize monorepo structure
+        body: |
+          Create base repo structure:
+          - apps/api
+          - apps/worker
+          - packages/shared
+          - infra
+        labels: ["infra", "setup"]
+        estimate: 2
+
+      - id: TASK-2
+        title: Setup Docker environment
+        body: |
+          Create Dockerfile and docker-compose for:
+          - API
+          - Worker
+          - Redis / queue
+        labels: ["infra"]
+        estimate: 3
+
+      - id: TASK-3
+        title: Setup CI/CD pipeline
+        body: |
+          Configure GitHub Actions:
+          - lint
+          - typecheck
+          - test
+        labels: ["devops"]
+        estimate: 3
+
+  - id: EPIC-2
+    title: Content Generation Engine
+    description: Generate podcast scripts using LLMs
+    priority: P0
+
+    issues:
+      - id: TASK-4
+        title: Define prompt templates
+        body: |
+          Create reusable prompt templates for:
+          - intro
+          - segments
+          - outro
+        labels: ["ai", "llm"]
+        estimate: 3
+
+      - id: TASK-5
+        title: Implement script generation service
+        body: |
+          Build service that:
+          - takes topic input
+          - calls LLM
+          - returns structured script
+        labels: ["backend", "ai"]
+        estimate: 5
+
+      - id: TASK-6
+        title: Add memory/context layer
+        body: |
+          Store reusable context:
+          - tone
+          - persona
+          - previous episodes
+        labels: ["ai", "context"]
+        estimate: 5
+
+  - id: EPIC-3
+    title: Audio Generation
+    description: Convert scripts into audio using TTS
+    priority: P0
+
+    issues:
+      - id: TASK-7
+        title: Integrate ElevenLabs API
+        body: |
+          - API connection
+          - voice selection
+          - audio generation
+        labels: ["tts", "integration"]
+        estimate: 3
+
+      - id: TASK-8
+        title: Implement audio stitching
+        body: |
+          Combine segments:
+          - intro
+          - sections
+          - transitions
+        labels: ["audio"]
+        estimate: 4
+
+      - id: TASK-9
+        title: Store audio files
+        body: |
+          Upload generated audio to storage (S3 or equivalent)
+        labels: ["storage"]
+        estimate: 2
+
+  - id: EPIC-4
+    title: Orchestration & Workflow
+    description: Manage pipeline execution (agentic flow)
+    priority: P0
+
+    issues:
+      - id: TASK-10
+        title: Define workflow state machine
+        body: |
+          Steps:
+          - input → script → audio → publish
+        labels: ["orchestration"]
+        estimate: 4
+
+      - id: TASK-11
+        title: Implement job queue
+        body: |
+          Use Redis / queue system to manage async jobs
+        labels: ["backend"]
+        estimate: 3
+
+      - id: TASK-12
+        title: Add retry & error handling
+        body: |
+          - retries
+          - dead letter queue
+        labels: ["reliability"]
+        estimate: 3
+
+  - id: EPIC-5
+    title: Publishing & Distribution
+    description: Deliver podcast to platforms
+    priority: P1
+
+    issues:
+      - id: TASK-13
+        title: Generate RSS feed
+        body: |
+          Create valid podcast RSS feed
+        labels: ["backend"]
+        estimate: 3
+
+      - id: TASK-14
+        title: Upload episodes to hosting
+        body: |
+          Integrate with podcast hosting provider
+        labels: ["integration"]
+        estimate: 4
+
+      - id: TASK-15
+        title: Add metadata generation
+        body: |
+          - titles
+          - descriptions
+          - tags
+        labels: ["ai"]
+        estimate: 2
+
+  - id: EPIC-6
+    title: Observability & QA
+    description: Ensure reliability and visibility
+    priority: P1
+
+    issues:
+      - id: TASK-16
+        title: Add logging
+        body: |
+          Structured logs across services
+        labels: ["observability"]
+        estimate: 2
+
+      - id: TASK-17
+        title: Add metrics
+        body: |
+          - generation time
+          - failure rates
+        labels: ["observability"]
+        estimate: 3
+
+      - id: TASK-18
+        title: Add basic test suite
+        body: |
+          Unit + integration tests
+        labels: ["testing"]
+        estimate: 3
